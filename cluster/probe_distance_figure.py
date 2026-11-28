@@ -271,7 +271,7 @@ def make_panels(curves3d, by_combo, interior_anchor, density, outdir):
         ax.plot(SHELLS, pf, color=c, marker=m, ms=4.5, lw=1.3, label=f"$N$={key[0]}, $a$={key[1]}")
     ax.set_xlim(0, 1); ax.set_ylim(0, 8); ax.grid(alpha=.3); ax.legend(fontsize=8, frameon=False, loc='lower right')
     ax.set_xlabel("Distance $r$ between nodes $i$ and $j$ (all pairs)")
-    ax.set_ylabel("Parallel factor $\\ell_G(i,j)/R_{ij}$")
+    ax.set_ylabel("Parallel factor $\\ell_G(i,j)/R_{\\mathrm{eff},ij}$")
     fig.tight_layout(); fig.savefig(os.path.join(outdir, "probe_distance_parallel_factor.png"), dpi=200); plt.close(fig)
 
     fig, ax = plt.subplots(figsize=(5.6, 4.3))
