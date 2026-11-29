@@ -66,7 +66,7 @@ def main():
     ax.set_yticks(range(len(NETWORKS)))
     ax.set_yticklabels([n[0] for n in NETWORKS][::-1], fontsize=9, color=ink)
     ax.set_ylim(-0.6, len(NETWORKS) - 0.1)
-    ax.set_xlabel(r"$R_{\mathrm{single}} / R_{\mathrm{face}}$ (single-node reading over face-to-face resistance)",
+    ax.set_xlabel(r"$R_{\mathrm{eff},ij} / R_{\mathrm{eff}}$ (pairwise resistance over effective resistance)",
                   fontsize=9.5, color=ink)
     ax.grid(axis="x", color="#d9dde4", lw=0.6)
     ax.set_axisbelow(True)
