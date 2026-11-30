@@ -16,7 +16,9 @@ Rules (utils/point_generator.py):
   clip      : boundary="clip". Centres in the film enlarged by a/2 on every
               side, every stick cut at the edge of the film.
 
-Usage: python cluster/boundary_rules_figure.py OUT.png [NUMBERS.json]
+Usage: python cluster/boundary_rules_figure.py DRAWS.png PROFILES.png [NUMBERS.json]
+DRAWS.png shows one draw under each rule, PROFILES.png the stick length
+per unit area against the distance from the left edge.
 Run from the repository root.
 """
 import json
@@ -35,7 +37,7 @@ from point_generator import clip_segment_to_box, generate_points  # noqa: E402
 N, A, SEED, REPS, BINS = 40, 0.4, 7, 3000, 20
 LO, HI = (0.0, 0.0), (1.0, 1.0)
 RULES = [
-    ("unbounded", "Unbounded (Böttcher, 2020; undergraduate thesis)",
+    ("unbounded", "Unbounded\n(Böttcher, 2020; undergraduate thesis)",
      dict(boundary="reject", enforce_bounds=False)),
     ("reject", "Rejection", dict(boundary="reject", enforce_bounds=True)),
     ("clip", "Clipping (this thesis)", dict(boundary="clip")),
@@ -47,6 +49,19 @@ def draw(a, **kw):
     p1, p2, ang = [], [], []
     generate_points(N, p1, p2, ang, a, **kw)
     return np.array(p1), np.array(p2)
+
+
+def draw_clip_full(a=A):
+    """The clipping rule's draws, as in point_generator.generate_points, keeping
+    the centres and the whole sticks. Uses the current np.random state."""
+    out = []
+    for _ in range(int(round(N * (1.0 + a) ** 2))):
+        cx = np.random.uniform(-a / 2, 1 + a / 2)
+        cy = np.random.uniform(-a / 2, 1 + a / 2)
+        al = np.random.uniform(0, 2 * np.pi)
+        hx, hy = 0.5 * a * np.cos(al), 0.5 * a * np.sin(al)
+        out.append(((cx, cy), (cx - hx, cy - hy), (cx + hx, cy + hy)))
+    return out
 
 
 def profile(kw, a=A, reps=REPS, bins=BINS):
@@ -86,10 +101,18 @@ def inside_fraction(a, m=2_000_000, seed=2):
     return float(np.clip(hi - lo, 0, None).mean())
 
 
-def main(out, out_json=None):
-    fig, ax = plt.subplots(2, 3, figsize=(8.4, 5.4), gridspec_kw=dict(height_ratios=[3, 1.6]))
+def main(out, out_profiles, out_json=None):
+    fig = plt.figure(figsize=(8.4, 3.5))
+    top_gs = fig.add_gridspec(1, 3, width_ratios=[1, 1, 1.35], left=0.01, right=0.99, top=0.80, bottom=0.01, wspace=0.04)
+    fig_b = plt.figure(figsize=(8.4, 2.5))
+    bot_gs = fig_b.add_gridspec(1, 3, left=0.10, right=0.96, top=0.88, bottom=0.20, wspace=0.30)
+    ax = np.array([[fig.add_subplot(top_gs[0, k]) for k in range(3)],
+                   [fig_b.add_subplot(bot_gs[0, k]) for k in range(3)]])
     numbers = {"N": N, "a": A, "reps": REPS, "profile": {}}
     for k, (key, title, kw) in enumerate(RULES):
+        if key == "clip":
+            np.random.seed(SEED)
+            full = draw_clip_full()
         np.random.seed(SEED)
         p1, p2 = draw(A, **kw)
         top = ax[0, k]
@@ -105,9 +128,27 @@ def main(out, out_json=None):
                 top.plot([u[0], v[0]], [u[1], v[1]], color=GREY, lw=0.9, ls=":", zorder=2)
         if key == "unbounded":
             top.scatter(p1[:, 0], p1[:, 1], s=7, color="#c53030", zorder=6)
-        top.set_title(f"{title}\n{len(p1)} sticks in this draw", fontsize=8.5)
-        top.set_xlim(-A - .05, 1 + A + .05)
-        top.set_ylim(-A - .05, 1 + A + .05)
+            top.set_title(f"{title}\n{len(p1)} sticks in this draw", fontsize=8.5)
+        elif key == "clip":
+            for (cx, cy), u, v in full:
+                top.plot([u[0], v[0]], [u[1], v[1]], color=GREY, lw=0.9, ls=":", zorder=2)
+                inside = 0 <= cx <= 1 and 0 <= cy <= 1
+                top.scatter([cx], [cy], s=7, zorder=6, color="#c53030" if inside else "white",
+                            edgecolors="#c53030", linewidths=0.7)
+            top.annotate("", xy=(-A / 2, 1 + A / 2 + 0.06), xytext=(0, 1 + A / 2 + 0.06),
+                         arrowprops=dict(arrowstyle="<->", color="#c05621", lw=0.9))
+            top.text(-A / 4, 1 + A / 2 + 0.09, r"$a/2$", color="#c05621", ha="center",
+                     va="bottom", fontsize=8)
+            n_in = sum(0 <= c[0] <= 1 and 0 <= c[1] <= 1 for c, _, _ in full)
+            top.set_title(f"{title}\n{len(full)} centers drawn, {n_in} inside\n"
+                          f"{len(p1)} sticks in the film", fontsize=8.5)
+            numbers["clip_draw"] = {"centers_drawn": len(full), "centers_inside": n_in,
+                                    "sticks_in_film": len(p1)}
+        else:
+            top.set_title(f"{title}\n{len(p1)} sticks in this draw", fontsize=8.5)
+        lim = (-A - .05, 1 + A + .05)
+        top.set_xlim(*lim)
+        top.set_ylim(*lim)
         top.set_aspect("equal")
         top.axis("off")
 
@@ -118,14 +159,15 @@ def main(out, out_json=None):
         bot.set_xlim(0, 1)
         bot.set_ylim(0, 0.75)
         bot.set_xlabel("distance from the left edge")
+        bot.set_title(title.split("\n")[0], fontsize=8.5)
         if k == 0:
             bot.set_ylabel("stick length in the film\nper unit area, over $N$")
         centre = float(y[(x > 0.4) & (x < 0.6)].mean())
         numbers["profile"][key] = {"edge_bin": float(y[0]), "centre": centre,
                                    "edge_over_centre": float(y[0]) / centre}
 
-    fig.tight_layout()
     fig.savefig(out, dpi=200)
+    fig_b.savefig(out_profiles, dpi=200)
 
     numbers["acceptance"] = {}
     for a in (0.06, 0.2, 0.4, 0.8, 1.0, 1.1):
@@ -141,4 +183,4 @@ def main(out, out_json=None):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:3])
+    main(*sys.argv[1:4])
