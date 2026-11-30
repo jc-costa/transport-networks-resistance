@@ -135,7 +135,7 @@ def make_panels(N, a, R, f, outdir):
     scatter_by_a(ax, fig, x, R, a)
     ax.plot(xl, c["A"] * xl ** c["s"], 'k--', lw=1.8,
             label=f"$R_{{\\mathrm{{eff}}}} = {c['A']:.0f}\\,(Na^2)^{{{c['s']:.3f}}}$, $R^2={c['r2']:.3f}$")
-    ax.set_xlabel("Excluded-area parameter $Na^2$")
+    ax.set_xlabel("Dimensionless density $Na^2$")
     ax.set_ylabel("$R_{\\mathrm{eff}}$ ($\\Omega$)")
     ax.legend(fontsize=8.5, frameon=False, loc='upper right')
     fig.tight_layout(); fig.savefig(os.path.join(outdir, "scaling_fit_collapse-2.png"), dpi=200); plt.close(fig)

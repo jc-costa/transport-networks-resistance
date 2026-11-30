@@ -39,7 +39,7 @@ ax.xaxis.set_major_locator(FixedLocator([4, 5, 6, 8, 10, 12, 16, 20]))
 ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}")); ax.xaxis.set_minor_locator(NullLocator())
 ax.axvline(5.64, color='k', lw=0.8, ls=':'); ax.text(5.64 * 1.02, 0.11, "5.64", fontsize=8)
 ax.grid(alpha=.3, which='major')
-ax.set_xlabel("Excluded-area parameter $Na^2$"); ax.set_ylabel("$R_{\\mathrm{eff}}/(R_0 a)$  (units of one stick)")
+ax.set_xlabel("Dimensionless density $Na^2$"); ax.set_ylabel("$R_{\\mathrm{eff}}/(R_0 a)$  (units of one stick)")
 ax.legend(fontsize=8, frameon=False, loc="upper right")
 fig.tight_layout(); fig.savefig(os.path.join(OUT, "large_film_resistance.png"), dpi=200); plt.close(fig)
 
