@@ -22,7 +22,9 @@ out = os.path.join(args.thesis, "images", "resultados"); meta = {"Software": Non
 
 fig, ax = plt.subplots(figsize=(6.5, 5))
 for N, col in zip(Ns, cmap):
-    pts = sorted([r for r in sl if r["N"] == N and r["n"] > 0], key=lambda r: r["d"])
+    # only points that collected the full planned sample (24 realizations); points with
+    # 1 or 2 realizations are single draws, not means, and would carry no error bar
+    pts = sorted([r for r in sl if r["N"] == N and r["n"] >= 24], key=lambda r: r["d"])
     if not pts: continue
     x = [r["d"] for r in pts]; y = [np.mean(r["R_eff_values"]) for r in pts]
     e = [np.std(r["R_eff_values"], ddof=1) / np.sqrt(r["n"]) if r["n"] > 1 else 0 for r in pts]
