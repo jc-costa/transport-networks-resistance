@@ -29,16 +29,16 @@ for N, col in zip(Ns, cmap):
     x = [r["d"] for r in pts]; y = [np.mean(r["R_eff_values"]) for r in pts]
     e = [np.std(r["R_eff_values"], ddof=1) / np.sqrt(r["n"]) if r["n"] > 1 else 0 for r in pts]
     ax.errorbar(x, y, yerr=e, fmt="o-", capsize=3, color=col, label=f"$N$={N}")
-# no draw percolates beyond the last d with data: show d up to the next sampled value and shade the gap
+# no draw percolates from the first sampled d after the last d with data (d_next) onward.
+# Shade from d_next itself: thicknesses between d_last and d_next were never sampled, so
+# they stay white. The axis extends a little past d_next so the shaded band is visible.
 d_last = max(r["d"] for r in sl if r["n"] > 0); d_next = min(d for d in ds if d > d_last)
 xs = [d for d in ds if d <= d_next]
-ax.set_xscale("log"); ax.set_xlim(xs[0] / 1.05, d_next * 1.05)
+x_right = d_next * 1.4
+ax.set_xscale("log"); ax.set_xlim(xs[0] / 1.05, x_right)
 ax.set_xticks(xs); ax.set_xticklabels([f"{d:g}" for d in xs]); ax.minorticks_off()
-# start the shading halfway (on the log axis) between the last d with data and the next
-# sampled d, so the points at d_last sit clearly outside the empty region
-d_mid = np.sqrt(d_last * d_next)
-ax.axvspan(d_mid, d_next * 1.05, color="0.9", lw=0, zorder=0)
-ax.text(np.sqrt(d_mid * d_next * 1.05), 0.5, f"no percolating\nnetworks\nfor $d > {d_last:g}$", transform=ax.get_xaxis_transform(),
+ax.axvspan(d_next, x_right, color="0.9", lw=0, zorder=0)
+ax.text(np.sqrt(d_next * x_right), 0.5, f"no percolating\nnetworks\nfor $d \\geq {d_next:g}$", transform=ax.get_xaxis_transform(),
         ha="center", va="center", color="0.3", style="italic")
 ax.set_xlabel("Film thickness $d$"); ax.set_ylabel(r"$R_{\mathrm{eff}}$ ($\Omega$)"); ax.grid(True, alpha=0.3); ax.legend(loc="upper left")
 plt.tight_layout(); fig.savefig(os.path.join(out, "reff_vs_d_a02_reff.png"), dpi=150, metadata=meta); plt.close(fig)
