@@ -141,7 +141,7 @@ def main():
                 ax.errorbar(rho_pos, r["ratio_mean"][1:], yerr=r["ratio_sem"][1:], fmt="o" + styles[xt], ms=4, capsize=2,
                             label=f"a = {a:.2f}, $Na^2$ = {xt}")
         ax.axhline(2, color="gray", lw=0.8); ax.set_xscale("log"); ax.set_yscale("log")
-        ax.set_xlabel(r"$\rho = R_j / (R_0 a)$"); ax.set_ylabel(r"$R_{\mathrm{eff}}(\rho) / R_{\mathrm{eff}}(0)$")
+        ax.set_xlabel(r"$\rho = R_j / (R_0 a)$ (log scale)"); ax.set_ylabel(r"$R_{\mathrm{eff}}(\rho) / R_{\mathrm{eff}}(0)$ (log scale)")
         ax.legend(fontsize=7, ncol=2); ax.grid(True, alpha=0.3, which="both"); plt.tight_layout()
         path = os.path.join(args.figures, "junction_crossover.png"); fig.savefig(path, dpi=150, metadata={"Software": None}); plt.close(fig); print(f"wrote {path}")
 
@@ -153,7 +153,7 @@ def main():
             ax.errorbar([r["x"] for r in rs], [r["beta_mean"][-1] for r in rs], yerr=[r["beta_sem"][-1] for r in rs], fmt="s--", capsize=2, mfc="none", label=f"a = {a:.2f}, $\\rho \\to 100$")
             ax.plot([r["x"] for r in rs], [r["red_jun"] for r in rs], "x:", color="gray",
                     label="red junctions" if a == sizes[0] else None)
-        ax.set_yscale("log"); ax.set_xlabel(r"$N a^2$"); ax.set_ylabel(r"$\beta = \mathrm{d}R_{\mathrm{eff}} / \mathrm{d}R_j$")
+        ax.set_yscale("log"); ax.set_xlabel(r"$N a^2$"); ax.set_ylabel(r"$\beta = \mathrm{d}R_{\mathrm{eff}} / \mathrm{d}R_j$ (log scale)")
         ax.legend(fontsize=7, ncol=2); ax.grid(True, alpha=0.3, which="both"); plt.tight_layout()
         path = os.path.join(args.figures, "junction_beta.png"); fig.savefig(path, dpi=150, metadata={"Software": None}); plt.close(fig); print(f"wrote {path}")
 
@@ -163,7 +163,7 @@ def main():
             r = next(r for r in rows if r["a"] == a and r["x_target"] == 4)
             ax.plot(rho_pos, 100 * np.array(r["seg_share"][1:]), "o-", ms=4, label=f"a = {a:.2f}, red segments")
             ax.plot(rho_pos, 100 * np.array(r["jun_share"][1:]), "s--", ms=4, mfc="none", label=f"a = {a:.2f}, red junctions")
-        ax.set_xscale("log"); ax.set_xlabel(r"$\rho = R_j / (R_0 a)$"); ax.set_ylabel(r"share of $R_{\mathrm{eff}}$ (%)")
+        ax.set_xscale("log"); ax.set_xlabel(r"$\rho = R_j / (R_0 a)$ (log scale)"); ax.set_ylabel(r"share of $R_{\mathrm{eff}}$ (%)")
         ax.set_title(r"$Na^2 = 4$"); ax.legend(fontsize=7, ncol=2); ax.grid(True, alpha=0.3, which="both"); plt.tight_layout()
         path = os.path.join(args.figures, "junction_red_share.png"); fig.savefig(path, dpi=150, metadata={"Software": None}); plt.close(fig); print(f"wrote {path}")
 

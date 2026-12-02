@@ -117,7 +117,7 @@ def main():
                 ax.errorbar([r["x"] for r in rs], [r["bimodal"][k][0] for r in rs], yerr=[r["bimodal"][k][1] for r in rs],
                             fmt=markers[a] + "-", ms=4, capsize=2, color=colors[i], label=f"$\\kappa$ = {k:g}" if a == sizes[0] else None)
         ax.axvline(X_C / (1 - PM), color="gray", ls="--", lw=0.8); ax.axvline(X_C / PM, color="gray", ls=":", lw=0.8)
-        ax.set_yscale("log"); ax.set_xlabel(r"$Na^2$"); ax.set_ylabel(r"$R_{\mathrm{eff}}(\kappa) / R_{\mathrm{eff}}(1)$")
+        ax.set_yscale("log"); ax.set_xlabel(r"$Na^2$"); ax.set_ylabel(r"$R_{\mathrm{eff}}(\kappa) / R_{\mathrm{eff}}(1)$ (log scale)")
         ax.set_title(rf"$p_m$ = 1/3, $\rho$ = {p0['rho_c']:g}")
         ax.legend(); ax.grid(True, alpha=0.3, which="both"); plt.tight_layout()
         path = os.path.join(args.figures, "junction_bimodal.png"); fig.savefig(path, dpi=150, metadata={"Software": None}); plt.close(fig); print(f"wrote {path}")

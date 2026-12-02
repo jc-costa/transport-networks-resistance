@@ -26,8 +26,8 @@ vals = [r["R_target"] for r in rows] + [r["achieved_mean_ohm"] for r in rows]
 lims = [min(vals) * 0.7, max(vals) * 1.3]
 ax.plot(lims, lims, "k--", alpha=0.5, label="achieved = target")
 ax.set_xlim(lims); ax.set_ylim(lims); ax.set_xscale("log"); ax.set_yscale("log")
-ax.set_xlabel(r"target $R_{\mathrm{eff}}$ ($\Omega$)")
-ax.set_ylabel(r"achieved mean $R_{\mathrm{eff}}$ ($\Omega$)")
+ax.set_xlabel(r"target $R_{\mathrm{eff}}$ ($\Omega$, log scale)")
+ax.set_ylabel(r"achieved mean $R_{\mathrm{eff}}$ ($\Omega$, log scale)")
 ax.legend(loc="upper left", fontsize=10)
 ax.grid(True, alpha=0.3, which="both")
 fig.tight_layout(); fig.savefig(out, dpi=170, metadata={"Software": None}); plt.close(fig)

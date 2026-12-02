@@ -141,7 +141,7 @@ def plot_averaging(av, ks, path):
         for fname, mk, lab in (("scalar", "s--", "$R_{\\mathrm{eff}}$ only"), ("curve+scalar", "o-", "radial profile + $R_{\\mathrm{eff}}$")):
             ax.plot(ks, [av[f"{fname}/k={k}"]["r2"][j] for k in ks], mk, label=lab)
         ax.axhline(0, color="gray", lw=0.8); ax.set_xscale("log"); ax.set_xticks(ks); ax.set_xticklabels([str(k) for k in ks])
-        ax.set_xlabel("realizations averaged, $k$"); ax.set_ylabel("out-of-sample $R^2$"); ax.set_ylim(-0.15, 0.85); ax.grid(True, alpha=0.3)
+        ax.set_xlabel("realizations averaged, $k$ (log scale)"); ax.set_ylabel("out-of-sample $R^2$"); ax.set_ylim(-0.15, 0.85); ax.grid(True, alpha=0.3)
         ax.text(0.04, 0.95, f"target: $\\log_{{10}} {sym}$", transform=ax.transAxes, ha="left", va="top", fontsize=14)
         if j == 0:
             ax.legend(loc="center right", fontsize=11)

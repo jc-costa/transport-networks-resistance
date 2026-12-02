@@ -52,8 +52,6 @@ ylo, yhi = 5, 1000
 ax.fill_between(ag, np.sqrt(2 * 3000) / ag, yhi, color="0.9", lw=0, zorder=0)
 ax.fill_between(ag, ylo, 10, color="0.9", lw=0, hatch="///", edgecolor="0.75", zorder=0)
 ax.plot(ag, 5.64 / ag ** 2, ls="-.", color="0.35", lw=1, zorder=1)
-ca, cN = zip(*[(a, N) for N, a in cells])
-ax.scatter(ca, cN, s=9, marker="s", color="0.6", lw=0, zorder=2)
 ly = {t: np.log10(N_of(1.3, t)) for t in targets}          # right-edge labels, nudged apart
 for lo, hi in zip(targets[::-1], targets[::-1][1:]):        # from the highest R (lowest N) upward
     ly[hi] = max(ly[hi], ly[lo] + 0.06)
@@ -74,8 +72,12 @@ ax.set_xlim(0.15, 1.3); ax.set_ylim(ylo, yhi)
 ax.set_xticks([0.2, 0.3, 0.4, 0.5, 0.7, 1.0]); ax.set_xticklabels(["0.2", "0.3", "0.4", "0.5", "0.7", "1.0"])
 ax.minorticks_off()
 ax.set_yticks([5, 10, 20, 50, 100, 200, 500, 1000]); ax.set_yticklabels(["5", "10", "20", "50", "100", "200", "500", "1000"])
-ax.set_xlabel("stick length $a$")
-ax.set_ylabel("number of sticks $N$")
+ax.set_xlabel("stick length $a$ (log scale)")
+ax.set_ylabel("number of sticks $N$ (log scale)")
+# one-entry legend for the dash-dotted threshold line, in the empty corner above the hatching
+from matplotlib.lines import Line2D
+ax.legend([Line2D([], [], ls="-.", color="0.35", lw=1)], ["$Na^2 = 5.64$, percolation threshold"],
+          loc="lower left", bbox_to_anchor=(0.0, 0.145), fontsize=8, frameon=True, framealpha=0.9)
 fig.tight_layout()
 out = os.path.join(HERE, "iso_resistance.png")
 fig.savefig(out, dpi=200, bbox_inches="tight"); plt.close(fig)

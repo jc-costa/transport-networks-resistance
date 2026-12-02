@@ -135,14 +135,14 @@ def make_panels(N, a, R, f, outdir):
     scatter_by_a(ax, fig, x, R, a)
     ax.plot(xl, c["A"] * xl ** c["s"], 'k--', lw=1.8,
             label=f"$R_{{\\mathrm{{eff}}}} = {c['A']:.0f}\\,(Na^2)^{{{c['s']:.3f}}}$, $R^2={c['r2']:.3f}$")
-    ax.set_xlabel("Dimensionless density $Na^2$")
-    ax.set_ylabel("$R_{\\mathrm{eff}}$ ($\\Omega$)")
+    ax.set_xlabel("Dimensionless density $Na^2$ (log scale)")
+    ax.set_ylabel("$R_{\\mathrm{eff}}$ ($\\Omega$, log scale)")
     ax.legend(fontsize=8.5, frameon=False, loc='upper right')
     fig.tight_layout(); fig.savefig(os.path.join(outdir, "scaling_fit_collapse-2.png"), dpi=200); plt.close(fig)
 
     fig, ax = plt.subplots(figsize=(4.8, 4.8))
-    pred_vs_measured(ax, lR, [(c["pred"], f"$Na^2$ collapse, $R^2={c['r2']:.3f}$"),
-                              (g["pred"], f"general $N^p a^q$, $R^2={g['r2']:.3f}$")])
+    pred_vs_measured(ax, lR, [(c["pred"], f"density-only law, $R^2={c['r2']:.3f}$"),
+                              (g["pred"], f"power law, $R^2={g['r2']:.3f}$")])
     fig.tight_layout(); fig.savefig(os.path.join(outdir, "scaling_fit_comparison-2.png"), dpi=200); plt.close(fig)
 
     fig, ax = plt.subplots(figsize=(6.4, 4.8))
@@ -151,14 +151,14 @@ def make_panels(N, a, R, f, outdir):
     xsl = np.logspace(np.log10(xs.min()), np.log10(xs.max()), 100)
     ax.plot(xsl, k["A"] * xsl ** (-k["t"]), 'k--', lw=1.8,
             label=f"slope $-t={-k['t']:.2f}$, $R^2={k['r2']:.3f}$")
-    ax.set_xlabel(f"$Na^2 - c$  ($c={k['c']:.2f}$)")
-    ax.set_ylabel(f"$R_{{\\mathrm{{eff}}}}/a^{{q_c}}$  ($q_c={k['q']:.2f}$)")
+    ax.set_xlabel(f"$Na^2 - c$  ($c={k['c']:.2f}$, log scale)")
+    ax.set_ylabel(f"$R_{{\\mathrm{{eff}}}}/a^{{q_c}}$  ($q_c={k['q']:.2f}$, log scale)")
     ax.legend(fontsize=8.5, frameon=False, loc='upper right')
     fig.tight_layout(); fig.savefig(os.path.join(outdir, "scaling_fit_critical_collapse-2.png"), dpi=200); plt.close(fig)
 
     fig, ax = plt.subplots(figsize=(4.8, 4.8))
-    pred_vs_measured(ax, lR, [(g["pred"], f"general $N^p a^q$, $R^2={g['r2']:.3f}$"),
-                              (k["pred"], f"critical form, $c$ free, $R^2={k['r2']:.3f}$")])
+    pred_vs_measured(ax, lR, [(g["pred"], f"power law, $R^2={g['r2']:.3f}$"),
+                              (k["pred"], f"percolation form, $c$ free, $R^2={k['r2']:.3f}$")])
     fig.tight_layout(); fig.savefig(os.path.join(outdir, "scaling_fit_comparison_critical.png"), dpi=200); plt.close(fig)
 
 

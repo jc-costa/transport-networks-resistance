@@ -40,7 +40,7 @@ ax.set_xticks(xs); ax.set_xticklabels([f"{d:g}" for d in xs]); ax.minorticks_off
 ax.axvspan(d_next, x_right, color="0.9", lw=0, zorder=0)
 ax.text(np.sqrt(d_next * x_right), 0.5, f"no percolating\nnetworks\nfor $d \\geq {d_next:g}$", transform=ax.get_xaxis_transform(),
         ha="center", va="center", color="0.3", style="italic")
-ax.set_xlabel("Film thickness $d$"); ax.set_ylabel(r"$R_{\mathrm{eff}}$ ($\Omega$)"); ax.grid(True, alpha=0.3); ax.legend(loc="upper left")
+ax.set_xlabel("Film thickness $d$ (log scale)"); ax.set_ylabel(r"$R_{\mathrm{eff}}$ ($\Omega$)"); ax.grid(True, alpha=0.3); ax.legend(loc="upper left")
 plt.tight_layout(); fig.savefig(os.path.join(out, "reff_vs_d_a02_reff.png"), dpi=150, metadata=meta); plt.close(fig)
 
 fig, ax = plt.subplots(figsize=(6.5, 5))
@@ -48,7 +48,7 @@ for N, col in zip(Ns, cmap):
     pts = sorted([r for r in sl if r["N"] == N], key=lambda r: r["d"])
     ax.plot([r["d"] for r in pts], [r["perc_rate"] for r in pts], "o-", color=col, label=f"$N$={N}")
 ax.set_xscale("log"); ax.set_xticks(ds); ax.set_xticklabels([str(d) for d in ds]); ax.minorticks_off()
-ax.set_xlabel("Film thickness $d$"); ax.set_ylabel("Percolation rate"); ax.set_ylim(-0.02, 1.02); ax.grid(True, alpha=0.3); ax.legend(ncol=2)
+ax.set_xlabel("Film thickness $d$ (log scale)"); ax.set_ylabel("Percolation rate"); ax.set_ylim(-0.02, 1.02); ax.grid(True, alpha=0.3); ax.legend(ncol=2)
 plt.tight_layout(); fig.savefig(os.path.join(out, "reff_vs_d_a02_rate.png"), dpi=150, metadata=meta); plt.close(fig)
 for N in Ns:
     pts = sorted([r for r in sl if r["N"] == N], key=lambda r: r["d"])

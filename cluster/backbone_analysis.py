@@ -147,7 +147,7 @@ def main():
             h = np.sum([m["bypass_hist"] for m in p["networks"]], axis=0).astype(float)
             edges = np.linspace(0, 1, p["hist_bins"] + 1); centers = (edges[:-1] + edges[1:]) / 2
             ax.step(centers, h / h.sum() / (edges[1] - edges[0]), where="mid", label=f"$N a^2$ = {p['x']:.0f}")
-        ax.set_yscale("log"); ax.set_xlabel(r"bypass ratio $R_{\mathrm{eff},uv} / r_{uv}$"); ax.set_ylabel("density")
+        ax.set_yscale("log"); ax.set_xlabel(r"bypass ratio $R_{\mathrm{eff},uv} / r_{uv}$"); ax.set_ylabel("density (log scale)")
         ax.set_title(f"a = {a0:.2f}"); ax.legend(); ax.grid(True, alpha=0.3, which="both"); plt.tight_layout()
         path = os.path.join(args.figures, "backbone_bypass_hist.png")
         fig.savefig(path, dpi=150, metadata={"Software": None}); plt.close(fig); print(f"wrote {path}")

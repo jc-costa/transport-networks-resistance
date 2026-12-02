@@ -4,7 +4,7 @@ written (large-film sweep, Apuana job 17598) and the noise analysis of the
 paper. Same style as cluster/critical_sweep_figure.py (default matplotlib,
 font 10.5, 200 dpi PNG). Writes to <thesis>/images/resultados/:
 
-  large_film_resistance.png  R_eff/(R0 a) against N a^2, films 5 to 80 stick lengths
+  large_film_resistance.png  R_eff/(R0 a) against N a^2, Lambda from 5 to 80
   large_film_redbonds.png    mean number of red bonds at N a^2 = 5.5 against Lambda
   noise_robustness.png       R^2 for log10 d against the relative noise added
 
@@ -55,7 +55,8 @@ ax.plot(Lg, np.exp(a0) * Lg ** b, color=COLS[1], lw=1.2, label=f"fit, slope {b:.
 ax.plot(Lg, mean[0] * (Lg / L[0]) ** 0.75, color='0.4', lw=1, ls='--', label="slope $1/\\nu = 3/4$")
 ax.set_xscale("log"); ax.set_yscale("log"); ax.grid(alpha=.3, which='major')
 ax.set_xticks(L); ax.set_xticklabels([f"{v:.0f}" for v in L]); ax.minorticks_off()
-ax.set_xlabel("Film size $\\Lambda$ (stick lengths)"); ax.set_ylabel("Mean number of red bonds")
+ax.set_yticks([5, 10, 20, 40]); ax.set_yticklabels(["5", "10", "20", "40"]); ax.minorticks_off()
+ax.set_xlabel("Film size $\\Lambda$ (log scale)"); ax.set_ylabel("Mean number of red bonds (log scale)")
 ax.legend(fontsize=8, frameon=False, loc="upper left")
 fig.tight_layout(); fig.savefig(os.path.join(OUT, "large_film_redbonds.png"), dpi=200); plt.close(fig)
 print(f"red bonds at N a^2 = 5.5: {np.round(mean, 1).tolist()}, slope {b:.2f}")
