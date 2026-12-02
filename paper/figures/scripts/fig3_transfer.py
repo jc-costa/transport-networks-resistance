@@ -12,6 +12,11 @@ import numpy as np
 import matplotlib.pyplot as plt
 from style import COLAB, TWO_COL, CAT, INK2, GRAY, DATADIR, grid, panel, save
 
+# --thesis: thesis copy with plain effective-resistance labels; --out PATH: where to write the PDF.
+THESIS = "--thesis" in sys.argv
+OUT = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else "fig3_transfer.pdf"
+REF = r"$R_{\mathrm{eff}}$ + nominal $a$, $N$" if THESIS else "terminal + nominal"
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "cluster"))
 import junction_pairwise_transfer_analysis as ta        # noqa: E402
@@ -45,7 +50,7 @@ labs = ["wire-limited\n" + r"$\rho<0.1$", "intermediate\n" + r"$0.1$–$10$", "j
 keys = ["wire-limited (rho < 0.1)", "intermediate (0.1 to 10)", "junction-limited (rho > 10)"]
 x = np.arange(3); w = 0.36
 t = [sm["terminal"]["by_regime"][k] for k in keys]; a_ = [sm["allpairs"]["by_regime"][k] for k in keys]
-axb.bar(x - w / 2, t, w, color=GRAY, label="terminal + nominal")
+axb.bar(x - w / 2, t, w, color=GRAY, label=REF)
 axb.bar(x + w / 2, a_, w, color=CAT[0], label="all pairs (ideal)")
 for xi, v in zip(x - w / 2, t):
     axb.text(xi, v + 0.012, f"{v:.2f}", ha="center", fontsize=8.4)
@@ -54,4 +59,4 @@ for xi, v in zip(x + w / 2, a_):
 axb.set_xticks(x); axb.set_xticklabels(labs, fontsize=8.4); axb.set_ylim(0, 0.8)
 axb.set_ylabel(r"RMSE of $\log_{10}\rho$"); axb.legend(loc="upper right", fontsize=8.4, handlelength=1.0)
 grid(axb, "y"); panel(axb, "b", x=-0.2)
-save(fig, "fig3_transfer.pdf")
+save(fig, OUT)
