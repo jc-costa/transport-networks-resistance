@@ -457,19 +457,23 @@ def run_full_pipeline_circular_terminals(points_1, points_2, angles, N, a,
         assign_nodes_to_spherical_terminals, validate_multi_terminal_percolation, solve_multi_terminal,
     )
 
-    results = {"title": title, "N": N, "a": a, "k": k,
+    # N is the density parameter of the draw (stick centres per unit area);
+    # under the clipping boundary rule the number of sticks actually present
+    # is random and near N (1 + a)^2, so the scan must cover the lists, not N.
+    n_sticks = len(points_1)
+    results = {"title": title, "N": N, "n_sticks": n_sticks, "a": a, "k": k,
               "terminal_centers": terminal_centers, "terminal_radii": terminal_radii}
 
     intersections_points, intersected_line_1, intersected_line_2, graph = \
         identify_intersections(
-            points_1, points_2, [], [], [], [], angles, a, N
+            points_1, points_2, [], [], [], [], angles, a, n_sticks
         )
     results["intersections_points"] = intersections_points
     results["graph"] = graph
 
     if verbose:
         print(f"\n{'='*60}\n  {title}\n{'='*60}")
-        print(f"  Sticks: {N},  a = {a:.4f}")
+        print(f"  Sticks: {n_sticks} (N = {N}),  a = {a:.4f}")
         print(f"  Intersections found: {len(intersections_points)}")
 
     if len(intersections_points) == 0:

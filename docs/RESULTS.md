@@ -342,7 +342,7 @@ length wide, read as a signal, and it disappeared with the change of rule.
 ## 6. What the pairwise resistance does and does not say about distance
 
 **Scripts:** `cluster/probe_distance_figure.py`, `cluster/regenerate_preview_networks.py`, `cluster/probe_figures.py`
-**Raw data:** `cluster/preview_curves_results/`, `cluster/preview_curves_decomposition.json`, `cluster/random_networks_results/` (supplement networks)
+**Raw data:** `cluster/preview_curves_results/`, `cluster/preview_curves_decomposition.json`, `cluster/random_networks_results_fixed/` (supplement networks)
 
 In the 3D preview networks the pairwise resistance is linear in probe separation
 (power-law exponents 0.97–1.04; linear intercepts 38, −8, 10 Ω; a `√r` form only with

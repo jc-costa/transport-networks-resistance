@@ -80,9 +80,14 @@ def run_full_network_case(cfg, k=1000.0, plot=True, verbose=False,
         row['status'] = f'generation_failed: {exc}'
         return row, None
 
+    # N is the density parameter of the draw; under the clipping boundary rule
+    # the number of sticks actually placed is random and near N (1 + a)^2, so
+    # the scan must cover the lists, not N.
+    n_sticks = len(points_1)
+    row['n_sticks'] = n_sticks
     intersections_points, intersected_line_1, intersected_line_2, graph = identify_intersections(
         points_1, points_2, intersections_points, intersected_line_1,
-        intersected_line_2, graph, angles, a, N
+        intersected_line_2, graph, angles, a, n_sticks
     )
     row['n_intersections'] = len(intersections_points)
 

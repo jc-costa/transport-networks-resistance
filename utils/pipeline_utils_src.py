@@ -57,7 +57,10 @@ def run_full_pipeline(points_1, points_2, angles, N, a,
         ImpedanceCalculator, merge_boundary_nodes, build_incidence_matrix, build_laplacian
     )
 
-    results = {"title": title, "N": N, "a": a, "k": k}
+    # N is the density parameter of the draw; under the clipping boundary rule
+    # the number of sticks actually placed differs from it, so scan len(points_1).
+    n_sticks = len(points_1)
+    results = {"title": title, "N": N, "n_sticks": n_sticks, "a": a, "k": k}
 
     intersections_points = []
     intersected_line_1 = []
@@ -67,7 +70,7 @@ def run_full_pipeline(points_1, points_2, angles, N, a,
         identify_intersections(
             points_1, points_2,
             intersections_points, intersected_line_1, intersected_line_2,
-            graph, angles, a, N
+            graph, angles, a, n_sticks
         )
     results["intersections_points"] = intersections_points
     results["graph"] = graph
