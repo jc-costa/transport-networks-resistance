@@ -118,8 +118,8 @@ def pred_vs_measured(ax, lR, series):
     ax.plot(lims, lims, 'k--', lw=1, alpha=.6, label="perfect prediction")
     ax.set_aspect('equal')
     ax.grid(alpha=.3)
-    ax.set_xlabel("Measured $\\log_{10} R_{\\mathrm{eff}}$ ($\\Omega$)")
-    ax.set_ylabel("Predicted $\\log_{10} R_{\\mathrm{eff}}$ ($\\Omega$)")
+    ax.set_xlabel("Measured $\\log_{10}(R_{\\mathrm{eff}}/\\Omega)$")
+    ax.set_ylabel("Predicted $\\log_{10}(R_{\\mathrm{eff}}/\\Omega)$")
     leg = ax.legend(fontsize=8, frameon=False, loc='upper left', markerscale=2)
     for h in leg.legend_handles:
         h.set_alpha(1)
@@ -142,7 +142,7 @@ def make_panels(N, a, R, f, outdir):
 
     fig, ax = plt.subplots(figsize=(4.8, 4.8))
     pred_vs_measured(ax, lR, [(c["pred"], f"density-only law, $R^2={c['r2']:.3f}$"),
-                              (g["pred"], f"power law, $R^2={g['r2']:.3f}$")])
+                              (g["pred"], f"unconstrained power law, $R^2={g['r2']:.3f}$")])
     fig.tight_layout(); fig.savefig(os.path.join(outdir, "scaling_fit_comparison-2.png"), dpi=200); plt.close(fig)
 
     fig, ax = plt.subplots(figsize=(6.4, 4.8))
@@ -157,7 +157,7 @@ def make_panels(N, a, R, f, outdir):
     fig.tight_layout(); fig.savefig(os.path.join(outdir, "scaling_fit_critical_collapse-2.png"), dpi=200); plt.close(fig)
 
     fig, ax = plt.subplots(figsize=(4.8, 4.8))
-    pred_vs_measured(ax, lR, [(g["pred"], f"power law, $R^2={g['r2']:.3f}$"),
+    pred_vs_measured(ax, lR, [(g["pred"], f"unconstrained power law, $R^2={g['r2']:.3f}$"),
                               (k["pred"], f"percolation form, $c$ free, $R^2={k['r2']:.3f}$")])
     fig.tight_layout(); fig.savefig(os.path.join(outdir, "scaling_fit_comparison_critical.png"), dpi=200); plt.close(fig)
 
